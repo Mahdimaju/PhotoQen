@@ -1,5 +1,5 @@
-import { STUDIO_CONFIG } from "./studio-config";
-import type { Category } from "./types";
+import { STUDIO_CONFIG } from "./studio-config.ts";
+import type { Category } from "./types.ts";
 
 const MONTHS_ID = [
   "Januari",

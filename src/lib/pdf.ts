@@ -1,6 +1,6 @@
-import { formatRupiah, categoryLabel } from "./format";
-import { STUDIO_CONFIG } from "./studio-config";
-import type { StudioPackage } from "./types";
+import { formatRupiah, categoryLabel } from "./format.ts";
+import { STUDIO_CONFIG } from "./studio-config.ts";
+import type { StudioPackage } from "./types.ts";
 
 function escapePdfText(input: string): string {
   return input
