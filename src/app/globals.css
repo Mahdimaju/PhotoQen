@@ -1,0 +1,174 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #faf7f2;
+  --surface: #f1ece3;
+  --surface-strong: #e7dfd2;
+  --ink: #181615;
+  --muted: #57524c;
+  --accent: #8f411e;
+  --accent-hover: #723215;
+  --on-accent: #ffffff;
+  --border-subtle: #ddd5c9;
+  --border-control: #736b63;
+  --status-available: #2e5a44;
+  --status-available-bg: #e5efe9;
+  --status-booked: #a62626;
+  --status-booked-bg: #f8e6e6;
+  --header-bg: rgba(250, 247, 242, 0.9);
+  --font-serif: var(--font-cormorant), Georgia, serif;
+  --font-sans: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+}
+
+[data-theme="dark"] {
+  --bg: #121110;
+  --surface: #1c1a18;
+  --surface-strong: #272421;
+  --ink: #f5f1ea;
+  --muted: #b8b0a6;
+  --accent: #e6936b;
+  --accent-hover: #f0a783;
+  --on-accent: #121110;
+  --border-subtle: #2c2825;
+  --border-control: #8c847b;
+  --status-available: #7fc49e;
+  --status-available-bg: #172a20;
+  --status-booked: #f28b82;
+  --status-booked-bg: #321a19;
+  --header-bg: rgba(18, 17, 16, 0.9);
+}
+
+@layer base {
+  html {
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+    scroll-padding-bottom: 5.5rem;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--ink);
+    min-height: 100dvh;
+    overflow-x: clip;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Base pointer cursor layer for all enabled interactive controls (R-39). */
+  a[href],
+  button,
+  summary,
+  select,
+  label[for],
+  label:has(> input[type="checkbox"], > input[type="radio"]),
+  [role="button"],
+  [role="link"],
+  [role="tab"],
+  [role="menuitem"],
+  [role="option"],
+  [role="switch"],
+  input[type="checkbox"],
+  input[type="radio"],
+  input[type="file"],
+  input[type="submit"],
+  input[type="button"],
+  input[type="reset"],
+  input[type="range"] {
+    cursor: pointer;
+  }
+
+  :disabled,
+  [aria-disabled="true"] {
+    cursor: not-allowed;
+    opacity: 0.55;
+  }
+
+  :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
+}
+
+.font-ui {
+  font-family: var(--font-sans);
+}
+
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 1rem;
+  z-index: 100;
+  background: var(--ink);
+  color: var(--bg);
+  padding: 0.75rem 1.25rem;
+  font-weight: 600;
+  border-radius: 2px;
+  transition: top 150ms ease;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* Identity motif: optical viewfinder corner ticks on featured photography frames. */
+.viewfinder-frame {
+  position: relative;
+}
+
+.viewfinder-frame::before,
+.viewfinder-frame::after {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  pointer-events: none;
+  z-index: 10;
+  border-color: var(--accent);
+  opacity: 0.85;
+}
+
+.viewfinder-frame::before {
+  top: -5px;
+  left: -5px;
+  border-top: 1.5px solid;
+  border-left: 1.5px solid;
+}
+
+.viewfinder-frame::after {
+  right: -5px;
+  bottom: -5px;
+  border-right: 1.5px solid;
+  border-bottom: 1.5px solid;
+}
+
+/* Subtle diagonal hatch for studio-blocked dates so status never relies on color alone. */
+.blocked-hatch {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 4px,
+    var(--border-subtle) 4px,
+    var(--border-subtle) 5px
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
